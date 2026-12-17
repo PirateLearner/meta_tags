@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "pi-metatags"
 version = "1.0.0"
 description = "Reusable Django SEO, OpenGraph, Twitter Card, and JSON-LD meta tag helper."
 readme = "README.md"
-license = { file = "LICENSE" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
     "Django>=4.2",
@@ -16,7 +17,6 @@ classifiers = [
     "Environment :: Web Environment",
     "Framework :: Django",
     "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
 ]
@@ -27,3 +27,6 @@ exclude = ["meta_tags.tests*", "tests*"]
 
 [tool.setuptools.package-data]
 meta_tags = ["templates/**/*", "templatetags/**/*"]
+
+[tool.setuptools.exclude-package-data]
+meta_tags = ["**/__pycache__/*", "*.pyc", "*.pyo"]
